@@ -1,0 +1,698 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f2f5f4">
+<title>WealthPulse — Personal finance</title>
+<style>
+:root{--bg:#f2f5f4;--card:#fff;--ink:#12263a;--muted:#5d6f7e;--border:#d9e1e0;--accent:#0e7c6b;--gold:#a9780b;--red:#b4233c;--green:#0b7a55;--soft:#e5f2ef;--warn-bg:#fff4d6;--warn-ink:#6b4a00;--danger-bg:#fde8ec;--danger-ink:#9b1c31;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="dark"]{--bg:#0d1620;--card:#15222f;--ink:#e6eef2;--muted:#8fa3b2;--border:#26384a;--accent:#2fb8a1;--gold:#e0b04a;--red:#f0788c;--green:#4cc79a;--soft:#17352f;--warn-bg:#3a2f0e;--warn-ink:#f0d48a;--danger-bg:#3b1a23;--danger-ink:#f59aa9;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}.wrap{max-width:760px;margin:auto;padding:16px 14px 44px}header{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin:2px 0 14px}h1{font:700 23px/1.15 Georgia,"Times New Roman",serif;margin:0 0 4px}.tagline{font-size:12px;color:var(--muted)}.theme{border:1px solid var(--border);background:var(--card);color:var(--ink);border-radius:9px;padding:7px 10px;font:inherit;font-size:12px;cursor:pointer}nav{display:flex;gap:6px;margin-bottom:14px;overflow:auto}nav button{flex:1;min-width:max-content;padding:10px 9px;border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:10px;font:600 14px system-ui;cursor:pointer}nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.card{background:var(--card);border:1px solid var(--border);border-radius:15px;padding:15px;margin-bottom:12px}.hero{background:linear-gradient(135deg,var(--card),var(--soft))}.big{font:700 34px/1.1 Georgia,"Times New Roman",serif;letter-spacing:-.5px;margin:3px 0 6px}.muted{color:var(--muted);font-size:13px}.positive{color:var(--green)}.negative{color:var(--red)}.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--border)}.row:first-child{border-top:0}.row b{display:block;overflow-wrap:anywhere}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rates-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}.yield-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}.metric-box{background:var(--bg);border:1px solid var(--border);border-radius:11px;padding:10px 12px}.metric-box .metric-val{font:700 20px/1.2 Georgia,"Times New Roman",serif;margin-top:2px}label{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}input,select,textarea{width:100%;padding:10px;border:1px solid var(--border);border-radius:9px;background:var(--bg);color:var(--ink);font:inherit}textarea{resize:vertical}.btn{padding:11px 14px;border:0;border-radius:10px;background:var(--accent);color:#fff;font:600 14px system-ui;width:100%;margin-top:10px;cursor:pointer}.btn.secondary{background:var(--card);color:var(--ink);border:1px solid var(--border)}.btn.small{width:auto;margin:0;padding:8px 11px;font-size:13px}.btn-row{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.btn-row .btn{margin-top:0;flex:1;min-width:130px}.action-links{display:inline-flex;gap:8px;align-items:center}.delete,.edit-btn{border:0;background:none;color:var(--muted);padding:5px 0 5px 4px;font-size:12px;cursor:pointer}.edit-btn:hover{color:var(--accent)}.delete.arm{color:var(--red);font-weight:700}.bar{height:8px;border-radius:5px;background:var(--border);overflow:hidden;margin-top:5px}.bar i{display:block;height:100%;background:var(--accent);border-radius:5px}.bar.inc i{background:var(--green)}.bar.exp i{background:var(--gold)}.notice{background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:13px}.notice.info{background:var(--soft);color:var(--ink)}.ap-banner{background:var(--soft);border:1px solid var(--accent);border-radius:13px;padding:12px 13px;margin-bottom:12px}.ap-banner-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:8px}.ap-banner-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ap-banner-actions select{width:auto;flex:1;min-width:160px;padding:7px 9px;font-size:13px}.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}details{margin-top:12px;border-top:1px solid var(--border);padding-top:10px}summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--muted);user-select:none}summary:hover{color:var(--ink)}.hide{display:none!important}h2{font-size:15px;margin:0 0 10px}.hint{font-size:12px;color:var(--muted);margin:8px 0 0}.chart{display:flex;align-items:flex-end;gap:8px;height:142px;padding:12px 2px 0;border-bottom:1px solid var(--border)}.month-col{height:100%;flex:1;display:flex;align-items:flex-end;justify-content:center;gap:3px;position:relative;padding-bottom:20px}.month-col .bar-col{width:34%;max-width:24px;min-height:2px;border-radius:5px 5px 0 0;position:relative}.bar-col.income{background:var(--accent)}.bar-col.expense{background:var(--gold)}.month-col small{position:absolute;bottom:0;font-size:10px;color:var(--muted)}.legend{display:flex;gap:15px;margin-top:8px;font-size:12px;color:var(--muted)}.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px}.donut-wrap{display:flex;align-items:center;gap:18px}.donut{width:140px;height:140px;border-radius:50%;flex:none;background:conic-gradient(var(--border) 0deg 360deg);position:relative}.donut:after{content:"";position:absolute;inset:29px;border-radius:50%;background:var(--card)}.donut-center{position:absolute;z-index:1;inset:0;display:grid;place-content:center;text-align:center;font-size:11px;color:var(--muted)}.donut-center b{font-size:15px;color:var(--ink)}.legend-list{flex:1;min-width:0}.legend-item{display:flex;justify-content:space-between;gap:8px;padding:4px 0;font-size:12px}.legend-item span:first-child{overflow-wrap:anywhere}.pill{display:inline-block;background:var(--soft);color:var(--accent);border-radius:999px;padding:2px 8px;font-size:11px;font-weight:600;white-space:nowrap}.pill.warn{background:var(--warn-bg);color:var(--warn-ink)}.pill.danger{background:var(--danger-bg);color:var(--danger-ink)}.autosave{min-height:17px;text-align:right;font-size:11px;color:var(--muted);margin-top:4px}.capture-grid{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end}.rebalance-item{padding:10px 0;border-top:1px solid var(--border)}.rebalance-item:first-child{border-top:0}.rebalance-top{display:flex;justify-content:space-between;gap:10px}.allocation{font-size:13px;color:var(--muted)}.warning-text{color:var(--gold)}@media(max-width:480px){.grid,.yield-grid{grid-template-columns:1fr 1fr}.donut-wrap{gap:12px}.donut{width:115px;height:115px}.donut:after{inset:24px}.card{padding:13px}.metric-box .metric-val{font-size:17px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><div><h1>WealthPulse</h1><div class="tagline">Clinic &amp; surgery cash flow + multi-asset portfolio</div></div><button class="theme" id="themeBtn" type="button">Dark mode</button></header>
+<nav id="tabs"><button data-tab="month" class="on">Cash flow</button><button data-tab="wealth">Wealth</button><button data-tab="rebalance">Rebalance</button><button data-tab="settings">Rates &amp; backup</button></nav>
+<div id="stale" class="notice hide">USD, EUR, or gold rates are placeholders or over 7 days old. Update them in Rates &amp; backup for accurate totals.</div>
+<div id="maturityAlert" class="notice hide"></div>
+
+<div id="apBanner" class="ap-banner hide" role="status" aria-live="polite">
+ <div class="ap-banner-top">
+  <div><span class="pill">Apple Pay auto-logged</span><div style="margin-top:4px"><b id="apBannerTitle"></b></div><div class="muted" id="apBannerMeta"></div></div>
+  <button type="button" id="apDismiss" class="delete" aria-label="Dismiss">&times; Close</button>
+ </div>
+ <div class="ap-banner-actions">
+  <select id="apQuickCat" aria-label="Change category"></select>
+  <button type="button" id="apUndo" class="btn secondary small">Undo</button>
+ </div>
+</div>
+
+<section id="page-month">
+ <div class="card"><label for="month">Month</label><input type="month" id="month"></div>
+ <div class="card hero"><div class="muted">Net this month</div><div class="big" id="monthNet">EGP 0</div><div class="muted" id="monthSummary"></div></div>
+ <div class="card"><h2>Six-month cash-flow chart</h2><div id="trendChart" class="chart" aria-label="Income and expense chart"></div><div class="legend"><span><i class="dot" style="background:var(--accent)"></i>Income</span><span><i class="dot" style="background:var(--gold)"></i>Expenses</span></div></div>
+ <div class="card"><h2>Where income came from</h2><div id="incomeBars"></div></div>
+ <div class="card"><h2>Where expenses went</h2><div id="expenseBars"></div></div>
+ <div class="card"><h2>Add entry</h2>
+  <form id="txForm"><div class="grid">
+   <div><label for="txType">Type</label><select id="txType"><option value="exp">Expense</option><option value="inc">Income</option></select></div>
+   <div><label for="txDate">Date</label><input type="date" id="txDate" required></div>
+   <div><label for="txAmount">Amount</label><input type="number" id="txAmount" step="0.01" min="0.01" inputmode="decimal" required></div>
+   <div><label for="txCurrency">Currency</label><select id="txCurrency"><option>EGP</option><option>USD</option><option>EUR</option></select></div>
+   <div><label for="txName">Source or merchant</label><input id="txName" placeholder="e.g. Private clinic / Hospital / Merchant" required></div>
+   <div><label for="txCategory">Category</label><select id="txCategory"></select></div>
+   <div style="grid-column:1/-1"><label for="txMethod">Payment method</label><select id="txMethod"><option>Apple Pay</option><option>Card</option><option>Cash</option><option>Bank transfer</option><option>InstaPay</option><option>Other</option></select></div>
+  </div><div class="autosave" id="draftStatus" aria-live="polite">Entry draft is saved automatically on this device.</div><button class="btn">Save entry</button></form></div>
+
+ <div class="card">
+  <h2>Apple Pay automatic capture</h2>
+  <div class="notice info" id="apHostNotice">Connect an iOS Shortcuts <b>Transaction / Wallet</b> automation to log every contactless Apple Pay purchase automatically and learn your merchant categories.</div>
+  <label for="apUrlTemplate">Instant Shortcut URL template (for Open URLs action)</label>
+  <input id="apUrlTemplate" class="mono" readonly>
+  <div class="btn-row">
+   <button type="button" id="copyApUrl" class="btn small">Copy Shortcut URL</button>
+   <button type="button" id="testApLog" class="btn secondary small">Simulate Apple Pay tap</button>
+  </div>
+  <div class="hint" id="apSetupMsg" aria-live="polite"></div>
+
+  <div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--border)">
+   <label for="apLogFile">Silent batch mode — import iCloud Apple Pay log (.txt / .csv)</label>
+   <div class="muted" style="margin-bottom:8px">If your Shortcut appends lines like <span class="mono">2026-11-30 14:20 | EGP 240 | Starbucks | Visa</span> to iCloud Drive, import the file here. Previously imported lines are skipped automatically.</div>
+   <input type="file" id="apLogFile" accept=".txt,.csv,text/plain" class="hide">
+   <button type="button" id="importApFileBtn" class="btn secondary small">Import Apple Pay log file</button>
+   <div class="hint" id="apImportMsg" aria-live="polite"></div>
+  </div>
+
+  <details>
+   <summary>Manual fallback — paste a bank / SMS alert (for in-app purchases)</summary>
+   <div style="margin-top:10px">
+    <label for="alertText">Pasted alert text</label>
+    <textarea id="alertText" rows="3" placeholder="Example: Apple Pay purchase EGP 450.00 at Optics Store"></textarea>
+    <div class="capture-grid" style="margin-top:8px">
+     <div><label for="alertCurrency">Fallback currency</label><select id="alertCurrency"><option>EGP</option><option>USD</option><option>EUR</option></select></div>
+     <button type="button" id="parseAlert" class="btn small">Fill entry</button>
+    </div>
+    <div class="hint" id="captureMessage" aria-live="polite"></div>
+   </div>
+  </details>
+ </div>
+
+ <div class="card"><h2>Entries</h2><div id="txList"></div></div>
+</section>
+
+<section id="page-wealth" class="hide">
+ <div class="card hero"><div class="muted">Tracked holdings</div><div class="big" id="netWorth">EGP 0</div><div class="muted" id="wealthSummary"></div></div>
+ <div class="card"><h2>Portfolio mix</h2><div class="donut-wrap"><div id="wealthDonut" class="donut"><div class="donut-center"><span>Portfolio</span><b id="donutTotal">EGP 0</b></div></div><div id="wealthLegend" class="legend-list"></div></div></div>
+ <div class="card">
+  <h2>Estimated passive yield</h2>
+  <div class="yield-grid">
+   <div class="metric-box"><div class="muted">Estimated monthly</div><div class="metric-val positive" id="yieldMonthly">EGP 0</div></div>
+   <div class="metric-box"><div class="muted">Estimated annual</div><div class="metric-val positive" id="yieldAnnual">EGP 0</div></div>
+  </div>
+  <div class="muted" id="yieldSummary"></div>
+  <div id="yieldList" style="margin-top:8px"></div>
+  <div class="hint">Simple annualized estimate (value &times; rate). Ignores compounding, payout schedule, tax, and variable money-fund rate changes.</div>
+ </div>
+ <div class="card">
+  <h2>Upcoming maturities</h2>
+  <div id="maturityList"></div>
+ </div>
+ <div class="card"><h2 id="assetFormTitle">Add holding</h2><form id="assetForm"><div class="grid">
+  <div><label for="assetType">Asset type</label><select id="assetType">
+   <option>Physical Gold</option>
+   <option>Gold ETF</option>
+   <option>Dollar Certificate</option>
+   <option>Euro</option>
+   <option>Money Fund</option>
+   <option>Stock Fund</option>
+   <option>Stock</option>
+   <option>Cash / Bank</option>
+   <option>Other</option>
+  </select></div>
+  <div><label for="assetName">Name</label><input id="assetName" placeholder="e.g. 24K Bars / AZG / CIB USD CD" required></div>
+  <div><label for="assetCurrency">Unit</label><select id="assetCurrency">
+   <option value="EGP">EGP</option>
+   <option value="USD">USD</option>
+   <option value="EUR">EUR</option>
+   <option value="G24">Gold grams (24K)</option>
+   <option value="G21">Gold grams (21K)</option>
+  </select></div>
+  <div><label for="assetValue">Current value or grams</label><input type="number" id="assetValue" step="0.01" min="0" inputmode="decimal" required></div>
+  <div><label for="assetPaid">What you paid, in EGP (optional)</label><input type="number" id="assetPaid" step="0.01" min="0" inputmode="decimal"></div>
+  <div><label for="assetTarget">Target allocation % (optional)</label><input type="number" id="assetTarget" step="0.1" min="0" max="100" inputmode="decimal" placeholder="e.g. 15"></div>
+  <div><label for="assetRate">Annual yield / interest % (optional)</label><input type="number" id="assetRate" step="0.01" min="0" max="100" inputmode="decimal" placeholder="e.g. 5.5"></div>
+  <div><label for="assetMaturity">Maturity date (optional)</label><input type="date" id="assetMaturity"></div>
+ </div><div class="hint">Targets and yield estimates are illustrative only; they are not investment advice.</div>
+ <div class="btn-row"><button class="btn" id="assetSubmitBtn">Save holding</button><button class="btn secondary hide" id="assetCancelBtn" type="button">Cancel</button></div></form></div>
+ <div class="card"><h2>Holdings</h2><div id="assetList"></div></div>
+</section>
+
+<section id="page-rebalance" class="hide">
+ <div class="card hero"><div class="muted">Portfolio value</div><div class="big" id="rebalanceTotal">EGP 0</div><div class="muted">Set a target allocation for each holding on the Wealth tab to see the estimated amount above or below target.</div></div>
+ <div class="card"><h2>Allocation check</h2><div id="targetTotal" class="muted"></div><div id="rebalanceList" style="margin-top:8px"></div><p class="hint">Illustrative calculations only. They ignore taxes, fees, liquidity, risk tolerance, and market movement. Review with a qualified adviser before trading.</p></div>
+</section>
+
+<section id="page-settings" class="hide">
+ <div class="card"><h2>Rates</h2><form id="rateForm"><div class="rates-grid">
+  <div><label for="usdRate">USD to EGP</label><input type="number" id="usdRate" step="0.01" min="1" required></div>
+  <div><label for="eurRate">EUR to EGP</label><input type="number" id="eurRate" step="0.01" min="1" required></div>
+  <div><label for="goldRate">24K gold, EGP per gram</label><input type="number" id="goldRate" step="1" min="1" required></div>
+ </div><div id="rateUpdated" class="hint"></div><button class="btn">Update rates</button></form></div>
+ <div class="card"><h2>Backup</h2><p class="muted" style="margin-top:0">Data stays in this browser on this device. Copy the backup text and store it securely. Restoring replaces this device's current tracker data.</p><textarea id="backupText" rows="5" aria-label="Backup text"></textarea><button class="btn" id="copyBackup" type="button">Copy backup</button><button class="btn secondary" id="restoreBackup" type="button">Restore from pasted text</button><div class="hint" id="backupMessage" aria-live="polite"></div></div>
+</section>
+</div>
+
+<script>
+(function(){
+'use strict';
+const STORE='wealthpulse_lean_v2', OLD='wealthpulse_lean_v1', DRAFT='wealthpulse_entry_draft_v1';
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+const defaults=()=>({rates:{usd:54.38,eur:59.14,g24:6640,at:''},tx:[],assets:[],theme:'light'});
+function valid(x){return x&&x.rates&&Array.isArray(x.tx)&&Array.isArray(x.assets)}
+function normalize(x){
+ const r=x.rates||{};
+ x.rates={usd:Number(r.usd)||54.38,eur:Number(r.eur)||59.14,g24:Number(r.g24)||6640,at:r.at||''};
+ x.tx=x.tx.map(t=>({...t,method:t.method||'Other'}));
+ x.assets=x.assets.map(a=>({...a,target:Number(a.target)||0,rate:Number(a.rate)||0,maturity:typeof a.maturity==='string'?a.maturity:''}));
+ x.theme=x.theme||'light';
+ return x;
+}
+function load(){
+ try{
+  let x=JSON.parse(localStorage.getItem(STORE));
+  if(valid(x))return normalize(x);
+  const old=JSON.parse(localStorage.getItem(OLD));
+  if(valid(old)){x=normalize(old);saveState(x);return x;}
+ }catch(e){}
+ return defaults();
+}
+let S=load(), month=today().slice(0,7), armed=null, deleteTimer=null, restoreArmed=false, restoreTimer=null, editingAssetId=null, lastAutoTxId=null;
+const expCats=['Food and coffee','Groceries','Transport and fuel','Bills','Shopping','Health','Family','Clinic & professional','Other'];
+const incCats=['Private clinic','Surgeries','Certificate / money fund yield','Dividends & interest','Other'];
+const defaultUnits={'Physical Gold':'G24','Gold ETF':'EGP','Dollar Certificate':'USD','Euro':'EUR','Money Fund':'EGP','Stock Fund':'EGP','Stock':'EGP','Cash / Bank':'EGP','Other':'EGP'};
+const colors=['#c59020','#e0a82e','#0e7c6b','#3c7a99','#5b9b66','#8f5ea8','#d76b54','#68829e','#74818a'];
+const catRules=[
+ ['Food and coffee',/\b(starbucks|costa|cilantro|tbs|espresso|cafe|coffee|kfc|mcdonald|burger|pizza|talabat|elmenus|bakery|restaurant|grill|shawarma|sushi|donut|dunkin|cinnabon)\b/i],
+ ['Groceries',/\b(carrefour|spinneys|gourmet|metro|oscar|hyper|seoudi|kazyon|bim|supermarket|grocery|breadfast|rabbit|fresh|market)\b/i],
+ ['Transport and fuel',/\b(uber|careem|didi|indrive|chillout|totalenergies|total|mobil|shell|wataniya|emarat|petrol|fuel|parking|toll|swvl)\b/i],
+ ['Health',/\b(pharmacy|ezaby|seif|19011|roshdy|hospital|clinic|mokhtabar|al\s*borg|medical|dental|optics|lab)\b/i],
+ ['Bills',/\b(vodafone|orange|etisalat|telecom|electricity|water|fawry|apple\.com|icloud|netflix|spotify|google|internet)\b/i],
+ ['Shopping',/\b(amazon|noon|zara|ikea|nike|adidas|decathlon|tradeline|btech|b\.tech|mall|store|h&m)\b/i]
+];
+
+function saveState(value=S){try{localStorage.setItem(STORE,JSON.stringify(value))}catch(e){}}
+function toEgp(v,c){
+ const val=Number(v)||0;
+ if(c==='USD')return val*(Number(S.rates.usd)||1);
+ if(c==='EUR')return val*(Number(S.rates.eur)||1);
+ if(c==='G24')return val*(Number(S.rates.g24)||1);
+ if(c==='G21')return val*((Number(S.rates.g24)||1)*21/24);
+ return val;
+}
+function number(n){return Math.round(Number(n)||0).toLocaleString('en-US')}
+function money(n){return `${n<0?'−':''}EGP ${number(Math.abs(n))}`}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function toLatinDigits(s){
+ return String(s||'').replace(/[\u200e\u200f\u061c]/g,'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/٫/g,'.').replace(/٬/g,',');
+}
+function parseAmountAndCurrency(raw,fallback='EGP'){
+ const clean=toLatinDigits(raw).trim();
+ let currency=fallback;
+ if(/(?:USD|US\$|\$)/i.test(clean))currency='USD';
+ else if(/(?:EUR|€)/i.test(clean))currency='EUR';
+ else if(/(?:EGP|E£|LE|ج\.?\s*م)/i.test(clean))currency='EGP';
+ const m=clean.match(/(\d[\d,]*(?:\.\d{1,2})?)/);
+ const amount=m?parseFloat(m[1].replace(/,/g,'')):NaN;
+ return {amount,currency};
+}
+function guessCategory(merchant){
+ const clean=String(merchant||'').trim().toLowerCase();
+ if(clean){
+  for(let i=S.tx.length-1;i>=0;i--){
+   const t=S.tx[i];
+   if(t.t==='exp'&&t.n&&t.n.trim().toLowerCase()===clean&&expCats.includes(t.g))return t.g;
+  }
+  for(const [cat,re] of catRules){if(re.test(clean))return cat}
+ }
+ return 'Other';
+}
+function formatOriginal(v,c){
+ if(c==='USD')return `$${Number(v).toLocaleString('en-US',{maximumFractionDigits:2})}`;
+ if(c==='EUR')return `€${Number(v).toLocaleString('en-US',{maximumFractionDigits:2})}`;
+ if(c==='G24')return `${v} g (24K)`;
+ if(c==='G21')return `${v} g (21K)`;
+ return '';
+}
+function formatNativeCash(v,c){
+ if(c==='USD')return `$${Number(v).toLocaleString('en-US',{maximumFractionDigits:0})}`;
+ if(c==='EUR')return `€${Number(v).toLocaleString('en-US',{maximumFractionDigits:0})}`;
+ if(c==='EGP')return `EGP ${number(v)}`;
+ return '';
+}
+function daysUntil(dateStr){
+ if(!dateStr)return null;
+ const now=new Date(`${today()}T12:00:00`), target=new Date(`${dateStr}T12:00:00`);
+ if(Number.isNaN(target.getTime()))return null;
+ return Math.round((target-now)/864e5);
+}
+function maturityBadge(dateStr){
+ const d=daysUntil(dateStr);
+ if(d===null)return '';
+ if(d<0)return `<span class="pill danger">Matured ${Math.abs(d)}d ago</span>`;
+ if(d===0)return `<span class="pill warn">Matures today</span>`;
+ if(d<=30)return `<span class="pill warn">In ${d}d</span>`;
+ if(d<=365){const m=Math.floor(d/30);return `<span class="pill">In ${m>0?`${m}m ${d%30}d`:`${d}d`}</span>`;}
+ return `<span class="pill">In ${(d/365).toFixed(1)}y</span>`;
+}
+function deleteButton(kind,id){const key=`${kind}:${id}`;return `<button class="delete${armed===key?' arm':''}" data-delete="${esc(key)}" type="button">${armed===key?'Tap again':'Delete'}</button>`}
+function fillCategories(){const choices=$('#txType').value==='inc'?incCats:expCats;$('#txCategory').innerHTML=choices.map(x=>`<option>${esc(x)}</option>`).join('')}
+function renderBars(items,total,cls){
+ return items.length?items.map(([name,val])=>{
+  const p=total>0?val/total*100:0;
+  return `<div style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px"><span>${esc(name)}</span><span class="muted">${number(val)} · ${p.toFixed(0)}%</span></div><div class="bar ${cls||''}"><i style="width:${Math.min(p,100)}%"></i></div></div>`;
+ }).join(''):'<div class="muted">Nothing here yet.</div>';
+}
+function renderTrend(){
+ const months=[], d=new Date(`${month}-01T12:00:00`);
+ for(let i=5;i>=0;i--){const x=new Date(d.getFullYear(),d.getMonth()-i,1);months.push(`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,'0')}`)}
+ const rows=months.map(m=>{let inc=0,exp=0;S.tx.filter(t=>t.d.slice(0,7)===m).forEach(t=>{if(t.t==='inc')inc+=toEgp(t.a,t.c);else exp+=toEgp(t.a,t.c)});return{m,inc,exp}});
+ const max=Math.max(1,...rows.flatMap(x=>[x.inc,x.exp]));
+ $('#trendChart').innerHTML=rows.map(x=>`<div class="month-col" title="${x.m}: income ${number(x.inc)}, expenses ${number(x.exp)}"><i class="bar-col income" style="height:${Math.max(2,x.inc/max*100)}%"></i><i class="bar-col expense" style="height:${Math.max(2,x.exp/max*100)}%"></i><small>${x.m.slice(5)}</small></div>`).join('');
+}
+function renderMonth(){
+ const tx=S.tx.filter(t=>t.d.slice(0,7)===month).sort((a,b)=>b.d.localeCompare(a.d)||(b.createdAt||0)-(a.createdAt||0));
+ let inc=0,exp=0,expCat={},incCat={};
+ tx.forEach(t=>{
+  const val=toEgp(t.a,t.c);
+  if(t.t==='inc'){inc+=val;incCat[t.g]=(incCat[t.g]||0)+val;}
+  else{exp+=val;expCat[t.g]=(expCat[t.g]||0)+val;}
+ });
+ const net=inc-exp;
+ $('#monthNet').textContent=money(net);
+ $('#monthNet').className='big '+(net>=0?'positive':'negative');
+ $('#monthSummary').textContent=`In ${money(inc)}  |  Out ${money(exp)}${inc>0?`  |  Saved ${(net/inc*100).toFixed(0)}%`:''}`;
+ $('#incomeBars').innerHTML=renderBars(Object.entries(incCat).sort((a,b)=>b[1]-a[1]),inc,'inc');
+ $('#expenseBars').innerHTML=renderBars(Object.entries(expCat).sort((a,b)=>b[1]-a[1]),exp,'exp');
+ $('#txList').innerHTML=tx.length?tx.map(t=>{
+  const val=toEgp(t.a,t.c), orig=formatOriginal(t.a,t.c);
+  const methodText=t.card?`${t.method||'Apple Pay'} (${t.card})`:(t.method||'Other');
+  return `<div class="row"><div><b>${esc(t.n)}</b><span class="muted">${esc(t.d)} · ${esc(t.g)} · ${esc(methodText)}${orig?` · ${esc(orig)}`:''}</span></div><div style="text-align:right"><b class="${t.t==='inc'?'positive':'negative'}">${t.t==='inc'?'+':'−'}${number(val)}</b>${deleteButton('t',t.id)}</div></div>`;
+ }).join(''):'<div class="muted">No entries this month. Add your first one above.</div>';
+ renderTrend();
+}
+function renderYieldAndMaturities(total){
+ const yielding=S.assets.filter(a=>Number(a.rate)>0&&Number(a.v)>0).map(a=>{
+  const valEgp=toEgp(a.v,a.c), annualEgp=valEgp*(Number(a.rate)/100), monthlyEgp=annualEgp/12;
+  const nativeAnnual=(a.c==='USD'||a.c==='EUR'||a.c==='EGP')?Number(a.v)*(Number(a.rate)/100):null;
+  const d=daysUntil(a.maturity);
+  return {...a,valEgp,annualEgp,monthlyEgp,nativeAnnual,daysLeft:d};
+ }).sort((a,b)=>b.annualEgp-a.annualEgp);
+
+ const totalAnnual=yielding.reduce((s,x)=>s+x.annualEgp,0);
+ const totalMonthly=totalAnnual/12;
+ const yieldingPrincipal=yielding.reduce((s,x)=>s+x.valEgp,0);
+ const nativeTotals={};
+ yielding.forEach(x=>{if(x.nativeAnnual!==null)nativeTotals[x.c]=(nativeTotals[x.c]||0)+x.nativeAnnual});
+ const nativeParts=Object.entries(nativeTotals).map(([c,v])=>`${formatNativeCash(v,c)}/yr`);
+
+ $('#yieldMonthly').textContent=money(totalMonthly);
+ $('#yieldAnnual').textContent=money(totalAnnual);
+ if(yielding.length){
+  const portYield=total>0?(totalAnnual/total*100).toFixed(2):'0.00';
+  const avgYield=yieldingPrincipal>0?(totalAnnual/yieldingPrincipal*100).toFixed(2):'0.00';
+  $('#yieldSummary').textContent=`Avg ${avgYield}% on yielding assets (${portYield}% of total portfolio)${nativeParts.length?` · By currency: ${nativeParts.join(' + ')}`:''}`;
+  $('#yieldList').innerHTML=yielding.map(x=>{
+   const nativeStr=x.nativeAnnual!==null&&x.c!=='EGP'?` · ${formatNativeCash(x.nativeAnnual/12,x.c)}/mo (${formatNativeCash(x.nativeAnnual,x.c)}/yr)`:'';
+   const maturedTag=x.daysLeft!==null&&x.daysLeft<0?' <span class="pill danger">Matured</span>':'';
+   return `<div class="row"><div><b>${esc(x.n)}${maturedTag}</b><span class="muted">${esc(x.k)} · ${Number(x.rate).toFixed(2)}%/yr${nativeStr}</span></div><div style="text-align:right"><b class="positive">+${number(x.monthlyEgp)}/mo</b><span class="muted">+${number(x.annualEgp)} EGP/yr</span></div></div>`;
+  }).join('');
+ }else{
+  $('#yieldSummary').textContent='Add an annual interest rate % to your dollar certificates or money funds below to estimate passive income.';
+  $('#yieldList').innerHTML='';
+ }
+
+ const dated=S.assets.filter(a=>a.maturity&&daysUntil(a.maturity)!==null).map(a=>({...a,daysLeft:daysUntil(a.maturity),valEgp:toEgp(a.v,a.c)})).sort((a,b)=>a.daysLeft-b.daysLeft);
+ $('#maturityList').innerHTML=dated.length?dated.map(a=>{
+  const orig=formatOriginal(a.v,a.c);
+  return `<div class="row"><div><b>${esc(a.n)}</b><span class="muted">${esc(a.k)} · matures ${esc(a.maturity)}${orig?` · ${esc(orig)}`:''}${a.rate>0?` · ${Number(a.rate).toFixed(2)}%`:''}</span></div><div style="text-align:right"><b>${money(a.valEgp)}</b>${maturityBadge(a.maturity)}</div></div>`;
+ }).join(''):'<div class="muted">No maturity dates set yet. Add a maturity date to certificates or fixed deposits below to track renewal dates.</div>';
+
+ const maturedCount=dated.filter(a=>a.daysLeft<0).length;
+ const soonCount=dated.filter(a=>a.daysLeft>=0&&a.daysLeft<=30).length;
+ const alertBox=$('#maturityAlert');
+ if(maturedCount||soonCount){
+  const msgs=[];
+  if(maturedCount)msgs.push(`${maturedCount} holding${maturedCount>1?'s have':' has'} matured`);
+  if(soonCount)msgs.push(`${soonCount} holding${soonCount>1?'s mature':' matures'} within 30 days`);
+  alertBox.textContent=`Maturity reminder: ${msgs.join(' and ')}. Review Upcoming maturities on the Wealth tab.`;
+  alertBox.classList.remove('hide');
+ }else{
+  alertBox.classList.add('hide');
+ }
+}
+function renderWealth(){
+ let total=0, by={};
+ S.assets.forEach(a=>{const v=toEgp(a.v,a.c);total+=v;by[a.k]=(by[a.k]||0)+v});
+ $('#netWorth').textContent=money(total);
+ $('#donutTotal').textContent=money(total);
+ $('#wealthSummary').textContent=`$${number(total/(Number(S.rates.usd)||1))}  |  €${number(total/(Number(S.rates.eur)||1))}  |  ${(total/(Number(S.rates.g24)||1)).toFixed(1)} g of 24K gold`;
+ const parts=Object.entries(by).sort((a,b)=>b[1]-a[1]);
+ let acc=0;
+ const segments=parts.map(([k,v],i)=>{const from=acc;acc+=total?v/total*360:0;return `${colors[i%colors.length]} ${from}deg ${acc}deg`});
+ $('#wealthDonut').style.background=segments.length?`conic-gradient(${segments.join(',')})`:'';
+ $('#wealthLegend').innerHTML=parts.length?parts.map(([k,v],i)=>`<div class="legend-item"><span><i class="dot" style="background:${colors[i%colors.length]}"></i>${esc(k)}</span><b>${total?(v/total*100).toFixed(0):0}%</b></div>`).join(''):'<span class="muted">No holdings yet.</span>';
+ renderYieldAndMaturities(total);
+ $('#assetList').innerHTML=S.assets.length?S.assets.map(a=>{
+  const v=toEgp(a.v,a.c), pl=a.p>0?v-a.p:null, orig=formatOriginal(a.v,a.c);
+  const monthlyYield=a.rate>0?v*(Number(a.rate)/100)/12:0;
+  const meta=[esc(a.k)];
+  if(orig)meta.push(esc(orig));
+  if(a.rate>0)meta.push(`${Number(a.rate).toFixed(2)}%/yr (~${number(monthlyYield)}/mo)`);
+  if(a.maturity)meta.push(`matures ${esc(a.maturity)}`);
+  if(a.target>0)meta.push(`target ${Number(a.target)}%`);
+  return `<div class="row"><div><b>${esc(a.n)} ${a.maturity&&daysUntil(a.maturity)<=30?maturityBadge(a.maturity):''}</b><span class="muted">${meta.join(' · ')}</span></div><div style="text-align:right"><b>${number(v)}</b>${pl!==null?`<span class="muted ${pl>=0?'positive':'negative'}">${pl>=0?'+':'−'}${number(Math.abs(pl))} (${(pl/a.p*100).toFixed(1)}%)</span><br>`:''}<span class="action-links"><button class="edit-btn" data-edit-asset="${esc(a.id)}" type="button">Edit</button>${deleteButton('a',a.id)}</span></div></div>`;
+ }).join(''):'<div class="muted">No holdings yet. Add your gold, dollar certificates, euro, funds, or stocks above.</div>';
+ renderRebalance(total);
+}
+function renderRebalance(total){
+ $('#rebalanceTotal').textContent=money(total);
+ const targetSum=S.assets.reduce((s,a)=>s+(Number(a.target)||0),0);
+ $('#targetTotal').innerHTML=`Targets assigned: <b>${targetSum.toFixed(1)}%</b> ${targetSum>100.05?'<span class="warning-text">(over 100%)</span>':targetSum>0&&targetSum<99.95?'<span class="warning-text">(unallocated portion remains outside targets)</span>':'(of portfolio)'}`;
+ const targetAssets=S.assets.filter(a=>Number(a.target)>0);
+ $('#rebalanceList').innerHTML=targetAssets.length?targetAssets.map(a=>{
+  const value=toEgp(a.v,a.c), target=total*Number(a.target)/100, diff=target-value, actual=total?value/total*100:0;
+  const action=Math.abs(diff)<1?'On target':`${diff>0?'Buy/add':'Sell/reduce'} ~${number(Math.abs(diff))} EGP`;
+  return `<div class="rebalance-item"><div class="rebalance-top"><b>${esc(a.n)} <span class="muted" style="font-weight:400">(${esc(a.k)})</span></b><b>${action}</b></div><div class="allocation">Actual ${actual.toFixed(1)}% · target ${Number(a.target).toFixed(1)}% · current ${number(value)} EGP → target ${number(target)} EGP</div><div class="bar"><i style="width:${Math.min(100,actual)}%"></i></div></div>`;
+ }).join(''):'<div class="muted">No targets set. Add a target allocation percentage to holdings on the Wealth tab to see illustrative drift amounts.</div>';
+}
+function renderSettings(){
+ $('#usdRate').value=S.rates.usd;
+ $('#eurRate').value=S.rates.eur;
+ $('#goldRate').value=S.rates.g24;
+ $('#rateUpdated').textContent=S.rates.at?`Last updated ${S.rates.at}. 21K gold is calculated at ${number(S.rates.g24*21/24)} EGP per gram.`:'Rates have not been updated; the shown values are placeholders.';
+ $('#backupText').value=JSON.stringify(S);
+}
+function renderStale(){const at=S.rates.at,old=!at||(Date.now()-new Date(at).getTime())>7*864e5;$('#stale').classList.toggle('hide',!old)}
+function renderApSetup(){
+ const isHttp=/^https?:$/i.test(location.protocol);
+ const base=isHttp?`${location.origin}${location.pathname}`:'https://YOUR-HOSTED-URL/index.html';
+ $('#apUrlTemplate').value=`${base}?ap=1&amount=AMOUNT&merchant=MERCHANT&card=CARD`;
+ if(!isHttp){
+  $('#apHostNotice').innerHTML='This file is open locally. For <b>instant</b> Apple Pay auto-logging, host this single file on a free HTTPS link (GitHub Pages or Netlify Drop) — your data still stays only on your iPhone. Or use <b>Silent batch mode</b> below offline.';
+ }
+}
+function render(){renderMonth();renderWealth();renderSettings();renderStale();renderApSetup();document.documentElement.dataset.theme=S.theme||'light';$('#themeBtn').textContent=S.theme==='dark'?'Light mode':'Dark mode'}
+function resetAssetForm(){
+ editingAssetId=null;
+ $('#assetFormTitle').textContent='Add holding';
+ $('#assetSubmitBtn').textContent='Save holding';
+ $('#assetCancelBtn').classList.add('hide');
+ $('#assetName').value='';$('#assetValue').value='';$('#assetPaid').value='';$('#assetTarget').value='';$('#assetRate').value='';$('#assetMaturity').value='';
+ $('#assetCurrency').value=defaultUnits[$('#assetType').value]||'EGP';
+}
+function loadDraft(){
+ try{
+  const d=JSON.parse(localStorage.getItem(DRAFT));
+  if(d){
+   $('#txType').value=d.t||'exp';fillCategories();
+   if(d.g&&[...$('#txCategory').options].some(o=>o.value===d.g))$('#txCategory').value=d.g;
+   $('#txDate').value=d.d||today();$('#txAmount').value=d.a||'';$('#txCurrency').value=d.c||'EGP';$('#txName').value=d.n||'';$('#txMethod').value=d.method||'Apple Pay';
+   $('#draftStatus').textContent='Unsaved entry restored from this device.';
+  }
+ }catch(e){}
+}
+function saveDraft(){
+ const draft={t:$('#txType').value,d:$('#txDate').value,a:$('#txAmount').value,c:$('#txCurrency').value,n:$('#txName').value,g:$('#txCategory').value,method:$('#txMethod').value};
+ try{localStorage.setItem(DRAFT,JSON.stringify(draft));$('#draftStatus').textContent='Draft auto-saved on this device.'}
+ catch(e){$('#draftStatus').textContent='Could not auto-save draft in this browser.'}
+}
+
+function showAutoBanner(tx){
+ lastAutoTxId=tx.id;
+ const orig=formatOriginal(tx.a,tx.c);
+ $('#apBannerTitle').textContent=`${tx.n} — ${money(toEgp(tx.a,tx.c))}${orig?` (${orig})`:''}`;
+ $('#apBannerMeta').textContent=`${tx.d} · Apple Pay${tx.card?` (${tx.card})`:''} · Auto-categorized as ${tx.g}`;
+ $('#apQuickCat').innerHTML=expCats.map(c=>`<option${c===tx.g?' selected':''}>${esc(c)}</option>`).join('');
+ $('#apBanner').classList.remove('hide');
+}
+function logApplePayEntry({rawAmount,merchant,currency,card,date,category,importKey}){
+ const parsed=parseAmountAndCurrency(rawAmount,currency||'EGP');
+ if(!(parsed.amount>0))return null;
+ const d=(date&&/^\d{4}-\d{2}-\d{2}$/.test(date))?date:today();
+ const name=(String(merchant||'').trim())||'Apple Pay purchase';
+ const cat=(category&&expCats.includes(category))?category:guessCategory(name);
+ const now=Date.now();
+ if(importKey){
+  if(S.tx.some(t=>t.importKey===importKey))return {skipped:true};
+ }else{
+  const dup=S.tx.find(t=>t.method==='Apple Pay'&&t.d===d&&t.c===parsed.currency&&Math.abs(Number(t.a)-parsed.amount)<0.01&&t.n.toLowerCase()===name.toLowerCase()&&t.createdAt&&(now-t.createdAt)<90000);
+  if(dup)return {duplicate:true,tx:dup};
+ }
+ const tx={id:uid(),t:'exp',d,a:parsed.amount,c:parsed.currency,n:name,g:cat,method:'Apple Pay',card:String(card||'').trim(),createdAt:now};
+ if(importKey)tx.importKey=importKey;
+ S.tx.push(tx);
+ return {added:true,tx};
+}
+function handleUrlAutoLog(){
+ const params=new URLSearchParams(location.search);
+ if(params.get('ap')!=='1'&&params.get('auto')!=='1')return;
+ const rawAmount=params.get('amount')||params.get('a')||'';
+ const merchant=params.get('merchant')||params.get('m')||params.get('name')||'';
+ const currency=params.get('currency')||params.get('c')||'EGP';
+ const card=params.get('card')||'';
+ const dateRaw=params.get('date')||params.get('d')||'';
+ const dateMatch=dateRaw.match(/20\d{2}-\d{2}-\d{2}/);
+ const res=logApplePayEntry({rawAmount,merchant,currency,card,date:dateMatch?dateMatch[0]:today(),category:params.get('cat')||''});
+ if(res&&res.tx){
+  month=res.tx.d.slice(0,7);
+  $('#month').value=month;
+  if(res.added)saveState();
+  showAutoBanner(res.tx);
+ }
+ try{history.replaceState(null,'',location.pathname+location.hash)}catch(e){}
+}
+
+$('#themeBtn').addEventListener('click',()=>{
+ S.theme=S.theme==='dark'?'light':'dark';
+ saveState();render();
+});
+$('#apQuickCat').addEventListener('change',e=>{
+ const tx=S.tx.find(x=>x.id===lastAutoTxId);
+ if(!tx)return;
+ tx.g=e.target.value;
+ $('#apBannerMeta').textContent=`${tx.d} · Apple Pay${tx.card?` (${tx.card})`:''} · Saved as ${tx.g} (remembered for future taps)`;
+ saveState();renderMonth();
+});
+$('#apUndo').addEventListener('click',()=>{
+ if(!lastAutoTxId)return;
+ S.tx=S.tx.filter(x=>x.id!==lastAutoTxId);
+ lastAutoTxId=null;
+ $('#apBanner').classList.add('hide');
+ saveState();renderMonth();
+});
+$('#apDismiss').addEventListener('click',()=>{$('#apBanner').classList.add('hide')});
+$('#copyApUrl').addEventListener('click',()=>{
+ const t=$('#apUrlTemplate').value, el=$('#apUrlTemplate');
+ const ok=()=>$('#apSetupMsg').textContent='Shortcut URL template copied. Replace AMOUNT, MERCHANT, and CARD with Shortcut Input variables.';
+ const fallback=()=>{el.focus();el.select();try{document.execCommand('copy');ok()}catch(e){$('#apSetupMsg').textContent='Select and copy the URL template above.'}};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,fallback);else fallback();
+});
+$('#testApLog').addEventListener('click',()=>{
+ const res=logApplePayEntry({rawAmount:'EGP 185.00',merchant:'Starbucks',currency:'EGP',card:'Visa',date:today()});
+ if(res&&res.tx){
+  month=res.tx.d.slice(0,7);$('#month').value=month;
+  if(res.added)saveState();
+  renderMonth();showAutoBanner(res.tx);
+  $('#apBanner').scrollIntoView({behavior:'smooth',block:'center'});
+ }
+});
+$('#importApFileBtn').addEventListener('click',()=>$('#apLogFile').click());
+$('#apLogFile').addEventListener('change',e=>{
+ const file=e.target.files&&e.target.files[0];
+ if(!file)return;
+ const reader=new FileReader();
+ reader.onload=()=>{
+  const lines=String(reader.result||'').split(/\r?\n/).map(l=>l.trim()).filter(Boolean);
+  let added=0, skipped=0, invalid=0;
+  const seen={};
+  lines.forEach(line=>{
+   if(/^date\s*[|,]/i.test(line))return;
+   seen[line]=(seen[line]||0)+1;
+   const importKey=`file:${line}#${seen[line]}`;
+   const parts=line.includes('|')?line.split('|').map(x=>x.trim()):line.split(',').map(x=>x.trim().replace(/^"|"$/g,''));
+   let dateStr=today(), rawAmt='', merchant='', card='';
+   if(parts.length>=3&&/20\d{2}-\d{2}-\d{2}/.test(parts[0])){
+    dateStr=parts[0].match(/20\d{2}-\d{2}-\d{2}/)[0];
+    rawAmt=parts[1];merchant=parts[2];card=parts[3]||'';
+   }else if(parts.length>=2){
+    rawAmt=parts[0];merchant=parts[1];card=parts[2]||'';
+   }else{
+    invalid++;return;
+   }
+   const res=logApplePayEntry({rawAmount:rawAmt,merchant,card,date:dateStr,importKey});
+   if(!res)invalid++;
+   else if(res.skipped)skipped++;
+   else if(res.added)added++;
+  });
+  if(added>0){saveState();renderMonth()}
+  $('#apImportMsg').textContent=`Import complete: ${added} added, ${skipped} already imported${invalid?`, ${invalid} unreadable`:''}.`;
+  e.target.value='';
+ };
+ reader.readAsText(file);
+});
+
+$('#parseAlert').addEventListener('click',()=>{
+ const raw=$('#alertText').value.trim();
+ if(!raw){$('#captureMessage').textContent='Paste a bank or SMS alert first.';return;}
+ const parsed=parseAmountAndCurrency(raw,$('#alertCurrency').value||'EGP');
+ if(!(parsed.amount>0)){$('#captureMessage').textContent='Could not find an amount in that text.';return;}
+ const isInc=/\b(credited|deposit|received|salary|transfer\s+from|incoming)\b/i.test(raw);
+ $('#txType').value=isInc?'inc':'exp';
+ fillCategories();
+ $('#txAmount').value=parsed.amount;
+ $('#txCurrency').value=parsed.currency;
+ const isoDate=raw.match(/20\d{2}-\d{2}-\d{2}/);
+ const dmyDate=raw.match(/\b(\d{1,2})[\/\-](\d{1,2})[\/\-](20\d{2})\b/);
+ if(isoDate)$('#txDate').value=isoDate[0];
+ else if(dmyDate)$('#txDate').value=`${dmyDate[3]}-${dmyDate[2].padStart(2,'0')}-${dmyDate[1].padStart(2,'0')}`;
+ else $('#txDate').value=today();
+ let merchant='';
+ const atMatch=raw.match(/(?:\bat\b|\bfrom\b|\bto\b|لدى|في)\s+([A-Za-z0-9\u0600-\u06FF\s&.'\-]{2,40})/i);
+ if(atMatch){
+  merchant=atMatch[1].replace(/\b(on|with|card|ending|avail|balance|ref|date|for)\b.*$/i,'').trim();
+ }
+ if(!merchant){
+  merchant=toLatinDigits(raw)
+   .replace(/(?:EGP|USD|EUR|US\$|E£|LE|ج\.?\s*م|\$|€)\s*\d[\d,]*(?:\.\d{1,2})?/gi,'')
+   .replace(/\d[\d,]*(?:\.\d{1,2})?\s*(?:EGP|USD|EUR|US\$|E£|LE|ج\.?\s*م|\$|€)/gi,'')
+   .replace(/\b(apple\s*pay|purchase|transaction|approved|debited|credited|card|ending|in|\d{4})\b/gi,' ')
+   .replace(/\s+/g,' ').trim().slice(0,40);
+ }
+ $('#txName').value=merchant||'Card transaction';
+ if(!isInc)$('#txCategory').value=guessCategory($('#txName').value);
+ $('#txMethod').value=/apple\s*pay/i.test(raw)?'Apple Pay':(/instapay/i.test(raw)?'InstaPay':'Card');
+ saveDraft();
+ $('#captureMessage').textContent='Entry fields filled above — review and tap Save entry.';
+ $('#txForm').scrollIntoView({behavior:'smooth',block:'center'});
+});
+
+$('#txType').addEventListener('change',()=>{fillCategories();saveDraft()});
+$('#month').addEventListener('change',e=>{if(e.target.value){month=e.target.value;renderMonth()}});
+$('#tabs').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-tab]');if(!b)return;
+ document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x===b));
+ ['month','wealth','rebalance','settings'].forEach(p=>$('#page-'+p).classList.toggle('hide',p!==b.dataset.tab));
+ if(b.dataset.tab==='settings')renderSettings();
+});
+$('#txForm').addEventListener('input',saveDraft);
+$('#txForm').addEventListener('change',saveDraft);
+$('#txForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const amount=parseFloat($('#txAmount').value);
+ if(!(amount>0))return;
+ S.tx.push({id:uid(),t:$('#txType').value,d:$('#txDate').value||today(),a:amount,c:$('#txCurrency').value,n:$('#txName').value.trim(),g:$('#txCategory').value,method:$('#txMethod').value,createdAt:Date.now()});
+ saveState();localStorage.removeItem(DRAFT);
+ month=S.tx[S.tx.length-1].d.slice(0,7);$('#month').value=month;
+ $('#txAmount').value='';$('#txName').value='';$('#txDate').value=today();
+ $('#draftStatus').textContent='Entry saved. A new blank draft is ready.';
+ render();
+});
+$('#assetType').addEventListener('change',e=>{
+ if(!editingAssetId&&defaultUnits[e.target.value])$('#assetCurrency').value=defaultUnits[e.target.value];
+});
+$('#assetCancelBtn').addEventListener('click',resetAssetForm);
+$('#assetForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const v=parseFloat($('#assetValue').value), target=parseFloat($('#assetTarget').value)||0, rate=parseFloat($('#assetRate').value)||0;
+ if(!(v>=0)||target<0||target>100||rate<0||rate>100)return;
+ const entry={k:$('#assetType').value,n:$('#assetName').value.trim(),c:$('#assetCurrency').value,v,p:parseFloat($('#assetPaid').value)||0,target,rate,maturity:$('#assetMaturity').value||''};
+ if(editingAssetId){
+  const idx=S.assets.findIndex(a=>a.id===editingAssetId);
+  if(idx>-1)S.assets[idx]={id:editingAssetId,...entry};
+ }else{
+  S.assets.push({id:uid(),...entry});
+ }
+ saveState();resetAssetForm();render();
+});
+
+document.addEventListener('click',e=>{
+ const del=e.target.closest('[data-delete]');
+ if(del){
+  const key=del.dataset.delete;
+  if(armed!==key){
+   armed=key;
+   clearTimeout(deleteTimer);
+   deleteTimer=setTimeout(()=>{armed=null;render()},3500);
+   render();
+   return;
+  }
+  clearTimeout(deleteTimer);
+  armed=null;
+  const [kind,id]=key.split(':');
+  if(kind==='t')S.tx=S.tx.filter(x=>x.id!==id);
+  else if(kind==='a'){
+   S.assets=S.assets.filter(x=>x.id!==id);
+   if(editingAssetId===id)resetAssetForm();
+  }
+  saveState();render();
+  return;
+ }
+ const editBtn=e.target.closest('[data-edit-asset]');
+ if(editBtn){
+  const a=S.assets.find(x=>x.id===editBtn.dataset.editAsset);
+  if(!a)return;
+  editingAssetId=a.id;
+  $('#assetFormTitle').textContent='Edit holding';
+  $('#assetSubmitBtn').textContent='Update holding';
+  $('#assetCancelBtn').classList.remove('hide');
+  $('#assetType').value=a.k;
+  $('#assetName').value=a.n;
+  $('#assetCurrency').value=a.c;
+  $('#assetValue').value=a.v;
+  $('#assetPaid').value=a.p||'';
+  $('#assetTarget').value=a.target||'';
+  $('#assetRate').value=a.rate||'';
+  $('#assetMaturity').value=a.maturity||'';
+  $('#assetForm').scrollIntoView({behavior:'smooth',block:'center'});
+ }
+});
+
+$('#rateForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ S.rates={
+  usd:parseFloat($('#usdRate').value)||S.rates.usd,
+  eur:parseFloat($('#eurRate').value)||S.rates.eur,
+  g24:parseFloat($('#goldRate').value)||S.rates.g24,
+  at:today()
+ };
+ saveState();render();
+});
+
+$('#copyBackup').addEventListener('click',()=>{
+ const el=$('#backupText'), txt=el.value;
+ const ok=()=>$('#backupMessage').textContent='Backup text copied to clipboard.';
+ const fallback=()=>{el.focus();el.select();try{document.execCommand('copy');ok()}catch(e){$('#backupMessage').textContent='Select and copy the backup text above.'}};
+ if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,fallback);else fallback();
+});
+
+$('#restoreBackup').addEventListener('click',()=>{
+ const raw=$('#backupText').value.trim();
+ let parsed=null;
+ try{parsed=JSON.parse(raw)}catch(e){}
+ if(!valid(parsed)){
+  $('#backupMessage').textContent='Invalid backup JSON. Paste valid WealthPulse backup text first.';
+  return;
+ }
+ if(!restoreArmed){
+  restoreArmed=true;
+  $('#restoreBackup').textContent='Tap again to overwrite current data';
+  $('#backupMessage').textContent='Warning: restoring replaces all data on this device. Tap again within 4 seconds to confirm.';
+  clearTimeout(restoreTimer);
+  restoreTimer=setTimeout(()=>{
+   restoreArmed=false;
+   $('#restoreBackup').textContent='Restore from pasted text';
+  },4000);
+  return;
+ }
+ clearTimeout(restoreTimer);
+ restoreArmed=false;
+ $('#restoreBackup').textContent='Restore from pasted text';
+ S=normalize(parsed);
+ saveState();resetAssetForm();render();
+ $('#backupMessage').textContent='Backup restored successfully.';
+});
+
+$('#month').value=month;
+$('#txDate').value=today();
+fillCategories();
+$('#assetCurrency').value=defaultUnits[$('#assetType').value]||'EGP';
+loadDraft();
+handleUrlAutoLog();
+render();
+})();
+</script>
+</body>
+</html>
